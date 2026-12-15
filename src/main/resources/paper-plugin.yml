@@ -1,0 +1,70 @@
+name: uxmHubPvP
+version: '${version}'
+main: com.uxplima.hubpvp.bootstrap.HubPvPPlugin
+loader: com.uxplima.hubpvp.bootstrap.HubPvPLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Let two players agree to fight without leaving the lobby.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmhubpvp.language:
+    description: 'Read this plugin in a language of your own.'
+    default: true
+  uxmhubpvp.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmhubpvp.use:
+    description: Turn your own PvP on, or off
+    default: true
+  uxmhubpvp.stats:
+    description: Read your own record
+    default: true
+  uxmhubpvp.top:
+    description: Read the leaderboard
+    default: true
+
+  uxmhubpvp.bypass.commands:
+    description: Type a command while a fight is running
+    default: op
+
+  uxmhubpvp.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmhubpvp.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmhubpvp.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmhubpvp.admin.reload:
+    description: Read the configuration again
+    default: op
+  uxmhubpvp.admin.reset:
+    description: Take a player off the record and every board
+    default: op
