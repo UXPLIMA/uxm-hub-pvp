@@ -40,7 +40,7 @@ import com.uxplima.uxmlib.text.language.LanguageSettings;
 import com.uxplima.uxmlib.text.message.Messages;
 import org.jspecify.annotations.Nullable;
 
-@FromConfig(value = PvpCommand.KEY, fallbackName = "pvp", description = "Fight in the lobby")
+@FromConfig(value = PvpCommand.KEY, fallbackName = "pvp", description = "Turn fighting in the lobby on or off")
 @Permission("uxmhubpvp.use")
 public final class PvpCommand {
 
@@ -85,7 +85,7 @@ public final class PvpCommand {
         togglePvp.press(player.getUniqueId(), Anchors.of(where));
     }
 
-    @FromConfig(value = "stats", fallbackName = "stats", description = "Show a record")
+    @FromConfig(value = "stats", fallbackName = "stats", description = "See a player's record")
     @Permission("uxmhubpvp.stats")
     public void stats(Sender sender, @Arg(value = "player", optional = true) String name) {
         OfflinePlayer subject = subjectOf(sender, name);
@@ -110,7 +110,7 @@ public final class PvpCommand {
                 Text.placeholder("best", String.valueOf(record.bestStreak())));
     }
 
-    @FromConfig(value = "top", fallbackName = "top", description = "Show the leaderboard")
+    @FromConfig(value = "top", fallbackName = "top", description = "See the leaderboard")
     @Permission("uxmhubpvp.top")
     public void top(
             Sender sender,
@@ -188,10 +188,7 @@ public final class PvpCommand {
                 "a player-only command reached a " + sender.bukkit().getClass());
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission("uxmhubpvp.language")
     @PlayerOnly
     public void language(Sender sender) {
@@ -203,10 +200,7 @@ public final class PvpCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", availableLanguages(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission("uxmhubpvp.language")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -232,10 +226,7 @@ public final class PvpCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission("uxmhubpvp.language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
@@ -250,7 +241,7 @@ public final class PvpCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmhubpvp.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -262,7 +253,7 @@ public final class PvpCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmhubpvp.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);
